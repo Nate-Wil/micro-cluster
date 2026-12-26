@@ -9,4 +9,4 @@ spec:
       config:
         server:
           DOMAIN: 192.168.5.15
-          ROOT_URL: http://192.168.5.15:3000/
+          ROOT_URL: http://192.168.5.15:3030/

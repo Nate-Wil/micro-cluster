@@ -25,7 +25,7 @@ spec:
     service:
       http:
         type: LoadBalancer
-        port: 3000
+        port: 3030
       ssh:
         type: LoadBalancer
         # Do not use 22: ServiceLB would take over the nodes' own SSH port.
