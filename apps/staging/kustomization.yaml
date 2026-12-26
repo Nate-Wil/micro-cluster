@@ -6,6 +6,7 @@ resources:
   - habitica
   - bikelog
   - audiobookshelf
+  - forgejo
     #  - plugin-doc-bot
     #  - homepage
   #  - cloudflared

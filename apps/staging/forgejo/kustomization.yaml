@@ -3,5 +3,6 @@ kind: Kustomization
 namespace: forgejo
 resources:
   - ../../base/forgejo
+  - forgejo-admin.enc.yaml
 patches:
   - path: address.yaml
