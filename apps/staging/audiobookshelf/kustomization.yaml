@@ -4,4 +4,7 @@ namespace: audiobookshelf
 resources:
   - ../../base/audiobookshelf
   - media.yaml
+  - podcasts.yaml
   - smb-creds.enc.yaml
+patches:
+  - path: podcasts-patch.yaml
