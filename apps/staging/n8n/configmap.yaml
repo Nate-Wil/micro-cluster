@@ -1,0 +1,17 @@
+# Settings that are safe to publish. Passwords and keys go in n8n-secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: n8n-config
+data:
+  DB_TYPE: postgresdb
+  DB_POSTGRESDB_HOST: db
+  DB_POSTGRESDB_PORT: "5432"
+  DB_POSTGRESDB_DATABASE: n8n
+  DB_POSTGRESDB_USER: n8n
+  TZ: America/Indiana/Indianapolis
+  # The time zone that scheduled workflows run in.
+  GENERIC_TIMEZONE: America/Indiana/Indianapolis
+  # Login fails over plain http without this. Remove it once n8n is behind https.
+  N8N_SECURE_COOKIE: "false"
+  N8N_WEBHOOK_URL: http://192.168.5.15:5678/

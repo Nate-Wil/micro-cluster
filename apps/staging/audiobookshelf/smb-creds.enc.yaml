@@ -1,0 +1,32 @@
+apiVersion: v1
+data:
+    password: ENC[AES256_GCM,data:dQhflXGQhxhKGyZw,iv:QSsMcdwlSY3j7Wu4PMfYjr3wlENZ9SZ8O+P63Dmp36k=,tag:Mqg1pjuYkMcnysj6WibwQw==,type:str]
+    username: ENC[AES256_GCM,data:HkJj59YfrvM=,iv:8P2PFoweAp5/Wu7tev+ZaKcGo1tyMCLRttCNE4SgcLM=,tag:/kEr3M7TYKK34aKab1qyyQ==,type:str]
+kind: Secret
+metadata:
+    name: smb-creds
+    namespace: audiobookshelf
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiRU9xN0FCaTZGUnZ0eUFx
+            ZEcrOENVUDJ0bW5qUTBQVTgwZ2g0Z1Z2OVRNClR4blczb01SRVo3QThlVWJBR0lz
+            NGgxZzZPODJ5WmFuWHQ3dEIwbW9jcFEKLS0tIHF3ZXVHVlJuUnBsaU1oR1dqelVa
+            amY4QWR1anJOTHVTMVhvdXJYOFhyVDgKBNbo3bk4NXgtczFNh/N1hQCRaaF8lh+e
+            RQTn4+/vcFninFkIOddnuEsIEfUUVLo3PeB17WeK0yO8EKGN/WMrKw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age14m6clpaqxftd4lqf0vj6euhg6qu0xn3m3mnpp2z6q2af3y436fqqxqj0mu
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA0YmJhOG4wNGpCS3NjSVdU
+            dmZYKzFSMmxsMm9xTElKSzQ4cm8xMWJ4aUcwCklraGVYemFYanVGUGJTdzRKa2ZB
+            ZDhOZGFUbHdTMURQVFVYSlVCbExscFEKLS0tIHRwdVgxTzZ1ZU93WXpPS2MraktS
+            Z0lYUjJQbVI0TjlvVVJWN0crQi9nZ2cKN61bUqWi0H6LTIrR8IkLuwPwIzds4xq6
+            uXQluSYMaXairi2jFJpTzd0I5XLKkfzmDe4dnIPIhajiQT7XFBGrwg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age122z4py4g9fu33qp7364wt8rhwrkk3zer4nh75q634fsynzn2yscqtq9hv3
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-26T22:38:11Z"
+    mac: ENC[AES256_GCM,data:RbDDENK3PzWpWkBOD1ov4rFyJau/45waIbkPTavI5XKQHDXaG+eJUeq02ElCtV0jSqPTVSd11ZXlxoiImzUbiBo6st40DvoY37EKUNXdq4X/I8L96ikM3fhsP0QRekiIPGyFtPxicoQse7xbJ+1QEbBE58bucU1GlgR+2aYfBc8=,iv:jwaubHfR2PCaBaCk0rQvo133IYRF+uz6C4kQNQj66pM=,tag:3VprwbcqLabrcNxRUeUCJw==,type:str]
+    version: 3.13.3

@@ -1,0 +1,39 @@
+# The NAS share, same source as the jellyfin manifests.
+# Needs the smb-creds Secret, created by hand (it is NOT stored in git).
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: audiobookshelf-media-pv
+spec:
+  capacity:
+    storage: 10Ti
+  accessModes:
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions:
+    - dir_mode=0777
+    - file_mode=0777
+    - noperm
+  csi:
+    driver: smb.csi.k8s.io
+    # Must be unique in the cluster.
+    volumeHandle: audiobookshelf-media-share
+    volumeAttributes:
+      source: "//192.168.4.143/media"
+    nodeStageSecretRef:
+      name: smb-creds
+      namespace: audiobookshelf
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: audiobookshelf-media-pvc
+spec:
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 10Ti
+  volumeName: audiobookshelf-media-pv
+  storageClassName: ""

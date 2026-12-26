@@ -1,0 +1,13 @@
+# k3s ServiceLB opens this port on the node IPs: http://<node-ip>:13378
+apiVersion: v1
+kind: Service
+metadata:
+  name: audiobookshelf
+spec:
+  type: LoadBalancer
+  selector:
+    app: audiobookshelf
+  ports:
+    - name: http
+      port: 13378
+      targetPort: http

@@ -1,0 +1,53 @@
+# One pod with SQLite. The chart generates Forgejo's internal keys on first start
+# and keeps them on the data volume.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo
+spec:
+  interval: 1h
+  timeout: 10m
+  chartRef:
+    kind: OCIRepository
+    name: forgejo-chart
+  install:
+    strategy:
+      name: RetryOnFailure
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+  values:
+    replicaCount: 1
+    persistence:
+      claimName: forgejo-data
+      size: 20Gi
+      storageClass: local-path
+    service:
+      http:
+        type: LoadBalancer
+        port: 3000
+      ssh:
+        type: LoadBalancer
+        # Do not use 22: ServiceLB would take over the nodes' own SSH port.
+        port: 2222
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+    gitea:
+      admin:
+        # Keys "username" and "password". Created by hand, NOT stored in git.
+        existingSecret: forgejo-admin
+        email: admin@forgejo.local
+        # The Secret sets only the first password; you change it at first login.
+        passwordMode: initialOnlyRequireReset
+      config:
+        APP_NAME: Forgejo
+        database:
+          DB_TYPE: sqlite3
+        server:
+          SSH_PORT: 2222
+        service:
+          DISABLE_REGISTRATION: true

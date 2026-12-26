@@ -1,0 +1,15 @@
+# n8n's own folder: settings, logs and files that workflows save.
+# Workflows and credentials live in Postgres (db.yaml).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: n8n-data-pvc
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  storageClassName: local-path
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
