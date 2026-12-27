@@ -9,8 +9,10 @@ The goal of this project is to build practical experience with Kubernetes, infra
 - **K3s** — Lightweight Kubernetes distribution running across physical nodes, with a virtualized control plane.
 - **Flux CD** — GitOps-based continuous delivery that reconciles cluster state with the configurations stored in Git.
 - **Kustomize** — Organizes and composes Kubernetes manifests using reusable base configurations and environment-specific overlays.
+- **Helm** — Installs packaged applications through Flux HelmReleases.
 - **SOPS + age** — Encrypts sensitive configuration data for secure GitOps workflows.
 - **Local Path Provisioner** — Provides persistent local storage for stateful applications.
+- **SMB CSI Driver** — Mounts NAS shares into pods for media and downloads.
 - **Traefik** — Handles cluster ingress and application routing.
 
 ## 📦 Repository Structure
@@ -34,6 +36,9 @@ The cluster hosts a collection of self-hosted applications and supporting servic
 - **Jellyfin** — Media streaming
 - **Mealie** — Recipe management
 - **Habitica** — Self-hosted task and habit tracking
+- **Audiobookshelf** — Audiobooks and podcasts, stored on the NAS
+- **Forgejo** — Self-hosted Git server, deployed as a Flux HelmRelease
+- **n8n** — Workflow automation with its own PostgreSQL database
 
 Additional applications and infrastructure components are managed through declarative Kubernetes manifests.
 
