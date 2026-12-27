@@ -7,6 +7,7 @@ resources:
   - bikelog
   - audiobookshelf
   - forgejo
+  - n8n
     #  - plugin-doc-bot
     #  - homepage
   #  - cloudflared
